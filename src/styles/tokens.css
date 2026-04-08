@@ -1,0 +1,112 @@
+/* ============================================
+   Staycation Design Tokens — Airbnb-inspired
+   ============================================ */
+
+:root {
+  /* ── Brand / Primary ── */
+  --color-rausch:       #FF5A5F;  /* Rausch — primary brand coral */
+  --color-rausch-hover: #E54E54;
+  --color-rausch-light: #FFF1F1;
+
+  /* ── Backgrounds ── */
+  --color-white:        #FFFFFF;
+  --color-gray-050:     #F7F7F7;
+  --color-gray-100:     #EBEBEB;
+  --color-gray-200:     #E5E5E5;
+  --color-gray-300:     #D4D4D4;
+  --color-gray-400:     #AFAFAF;
+  --color-gray-500:     #767676;
+  --color-gray-600:     #484848;
+  --color-gray-700:     #222222;
+  --color-gray-800:     #1A1A1A;
+  --color-gray-900:     #0D0D0D;
+
+  /* ── Semantic ── */
+  --color-success:       #008A05;
+  --color-success-bg:   #F0FDF4;
+  --color-warning:       #B54708;
+  --color-warning-bg:   #FFFBEB;
+  --color-error:         #C13515;
+  --color-error-bg:     #FEF2F2;
+  --color-info:          #1D4ED8;
+  --color-info-bg:       #EFF6FF;
+
+  /* ── Platform Colors ── */
+  --color-airbnb:        #FF385C;
+  --color-booking:       #003580;
+  --color-instagram:     #E4405F;
+  --color-facebook:      #1877F2;
+  --color-tiktok:        #000000;
+
+  /* ── Category Colors ── */
+  --color-content:      #10B981;  /* Emerald */
+  --color-operations:   #F59E0B;  /* Amber */
+  --color-review:       #8B5CF6;  /* Purple */
+
+  /* ── Priority Colors ── */
+  --color-priority-low:    #10B981;
+  --color-priority-medium: #F59E0B;
+  --color-priority-high:   #EF4444;
+
+  /* ── Border Radius ── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-sm:  0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
+  --shadow-dropdown: 0 10px 40px rgba(0, 0, 0, 0.12);
+
+  /* ── Spacing ── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Layout ── */
+  --sidebar-width:       240px;
+  --sidebar-collapsed:   64px;
+  --topnav-height:       64px;
+  --bottom-tab-height:   64px;
+  --detail-panel-width:  400px;
+  --breakpoint-mobile:   550px;
+  --breakpoint-desktop:  950px;
+
+  /* ── Typography ── */
+  --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', monospace;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+
+  /* ── Transitions ── */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow:   400ms ease;
+
+  /* ── Z-index ── */
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-overlay:  300;
+  --z-modal:    400;
+  --z-toast:    500;
+}
