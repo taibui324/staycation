@@ -11,48 +11,127 @@ export type Database = {
     Tables: {
       profiles: {
         Row: Profile
-        Insert: Omit<Profile, 'created_at'>
-        Update: Partial<Omit<Profile, 'id'>>
+        Insert: Omit<Profile, 'created_at'> & { id?: string }
+        Update: Partial<Profile>
       }
       channels: {
         Row: Channel
-        Insert: Omit<Channel, 'id' | 'connected_at'>
-        Update: Partial<Omit<Channel, 'id'>>
+        Insert: {
+          id?: string
+          user_id: string
+          platform: string
+          account_name: string
+          account_id: string
+          access_token?: string
+          refresh_token?: string
+          token_expires_at?: string
+          is_active?: boolean
+          connected_at?: string
+        }
+        Update: Partial<Channel>
       }
       metrics: {
         Row: DailyMetric
-        Insert: DailyMetric
+        Insert: {
+          id?: string
+          user_id: string
+          channel_id: string
+          date: string
+          impressions: number
+          reach: number
+          engagement: number
+          bookings: number
+          revenue: number
+          created_at?: string
+        }
         Update: Partial<DailyMetric>
       }
       refresh_jobs: {
         Row: RefreshJob
-        Insert: Omit<RefreshJob, 'id'>
-        Update: Partial<Omit<RefreshJob, 'id'>>
+        Insert: {
+          id?: string
+          channel_id: string
+          last_synced_at?: string
+          status: string
+          error_message?: string
+          next_retry_at?: string
+        }
+        Update: Partial<RefreshJob>
       }
       bookings: {
         Row: Booking
-        Insert: Omit<Booking, 'id' | 'created_at'>
-        Update: Partial<Omit<Booking, 'id'>>
+        Insert: {
+          id?: string
+          user_id: string
+          channel_id?: string | null
+          source: string
+          external_id?: string | null
+          guest_name: string
+          guest_email?: string | null
+          guest_phone?: string | null
+          guest_count: number
+          check_in: string
+          check_out: string
+          check_in_type?: string | null
+          special_requests?: string | null
+          revenue: number
+          status: string
+          created_at?: string
+          synced_at?: string | null
+        }
+        Update: Partial<Booking>
       }
       manual_entries: {
         Row: ManualEntry
-        Insert: Omit<ManualEntry, 'id'>
-        Update: Partial<Omit<ManualEntry, 'id'>>
+        Insert: {
+          id?: string
+          user_id: string
+          date: string
+          revenue: number
+          bookings: number
+          notes?: string | null
+        }
+        Update: Partial<ManualEntry>
       }
       boards: {
         Row: Board
-        Insert: Omit<Board, 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Omit<Board, 'id'>>
+        Insert: {
+          id?: string
+          user_id: string
+          name?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: Partial<Board>
       }
-      columns: {
+      board_columns: {
         Row: BoardColumn
-        Insert: Omit<BoardColumn, 'id' | 'created_at' | 'tasks'>
-        Update: Partial<Omit<BoardColumn, 'id'>>
+        Insert: {
+          id?: string
+          board_id: string
+          name: string
+          emoji?: string | null
+          color: string
+          position: number
+          created_at?: string
+        }
+        Update: Partial<BoardColumn>
       }
       tasks: {
         Row: Task
-        Insert: Omit<Task, 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Omit<Task, 'id'>>
+        Insert: {
+          id?: string
+          column_id: string
+          title: string
+          description?: string | null
+          category?: string | null
+          priority?: string | null
+          due_date?: string | null
+          position: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: Partial<Task>
       }
     }
     Views: Record<string, never>

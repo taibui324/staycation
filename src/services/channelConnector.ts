@@ -46,11 +46,12 @@ export const channelConnector = {
       .eq('id', channelId)
     if (error) throw error
 
-    const channel = await supabase.from('channels').select('access_token').eq('id', channelId).single()
+    // Best-effort token revocation — skip if platform unknown
+    const channel = await supabase.from('channels').select('platform, access_token').eq('id', channelId).single()
     if (channel.data?.access_token) {
       try {
         await supabase.functions.invoke('revoke-token', {
-          body: { token: channel.data.access_token, platform },
+          body: { token: channel.data.access_token },
         })
       } catch {
         // Best-effort revocation

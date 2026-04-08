@@ -1,6 +1,6 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts'
 import type { ChannelMixEntry } from '@/types'
-import { PLATFORM_LABELS, PLATFORM_COLORS } from '@/types'
+import { PLATFORM_COLORS } from '@/types'
 
 interface ChannelMixDonutProps {
   data: ChannelMixEntry[]
@@ -29,8 +29,8 @@ export function ChannelMixDonut({ data }: ChannelMixDonutProps) {
             paddingAngle={3}
             dataKey="percentage"
             nameKey="platform"
-            label={({ platform, percentage }) =>
-              `${PLATFORM_LABELS[platform]} ${percentage.toFixed(0)}%`
+            label={({ name, value }: { name?: string; value?: number }) =>
+              `${name ?? ''} ${(value ?? 0).toFixed(0)}%`
             }
             labelLine={false}
           >
@@ -40,7 +40,8 @@ export function ChannelMixDonut({ data }: ChannelMixDonutProps) {
           </Pie>
           <Tooltip
             contentStyle={{ borderRadius: '8px', border: '1px solid #f0f0f0', fontSize: '12px' }}
-            formatter={(value: number) => [`${value.toFixed(1)}%`, 'Share']}
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            formatter={(value: any) => [`${Number(value).toFixed(1)}%`, 'Share']}
           />
         </PieChart>
       </ResponsiveContainer>

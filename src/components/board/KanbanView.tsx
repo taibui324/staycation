@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import {
   DndContext,
   DragOverlay,
@@ -47,14 +47,14 @@ export function KanbanView({ filters, onTaskClick }: KanbanViewProps) {
 
   function handleDragStart(event: DragStartEvent) {
     const taskId = event.active.id as string
-    const task = board.columns.flatMap(c => c.tasks).find(t => t.id === taskId)
+    const task = board!.columns.flatMap(c => c.tasks).find(t => t.id === taskId)
     setActiveTask(task ?? null)
   }
 
   function handleDragEnd(event: DragEndEvent) {
     setActiveTask(null)
     const { active, over } = event
-    if (!over) return
+    if (!over || !board) return
 
     const activeId = active.id as string
     const overId = over.id as string
@@ -87,6 +87,7 @@ export function KanbanView({ filters, onTaskClick }: KanbanViewProps) {
   }
 
   function handleDeleteColumn(id: string) {
+    if (!board) return
     const col = board.columns.find(c => c.id === id)
     if (!col) return
     if (col.tasks.length > 0) {

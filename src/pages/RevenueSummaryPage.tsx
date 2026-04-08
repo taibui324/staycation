@@ -2,15 +2,14 @@ import { useQuery } from '@tanstack/react-query'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 import { supabase } from '@/lib/supabase'
 import { ManualRevenueForm } from '@/components/bookings/ManualRevenueForm'
-import { aggregateRevenue } from '@/lib/revenueSummary'
-import type { DailyMetric, ManualEntry } from '@/types'
+import type { ManualEntry } from '@/types'
 
 export function RevenueSummaryPage() {
-  const { data: metrics } = useQuery({
+  const { data: channelRevenueMap } = useQuery({
     queryKey: ['revenue-metrics'],
     queryFn: async () => {
       const { data } = await supabase.from('metrics').select('channel_id, revenue')
-      return (data ?? []) as Pick<DailyMetric, 'channel_id' | 'revenue'>[]
+      return data ?? []
     },
     staleTime: 5 * 60 * 1000,
   })
@@ -24,10 +23,8 @@ export function RevenueSummaryPage() {
     staleTime: 5 * 60 * 1000,
   })
 
-  const revenue = aggregateRevenue(
-    (metrics ?? []).map(m => ({ ...m, user_id: '', channel_id: m.channel_id, date: '', impressions: 0, reach: 0, engagement: 0, bookings: 0, created_at: '' })),
-    manualEntries ?? []
-  )
+  const totalChannelRevenue = (channelRevenueMap ?? []).reduce((sum, m) => sum + (m.revenue ?? 0), 0)
+  const totalManualRevenue = (manualEntries ?? []).reduce((sum, e) => sum + e.revenue, 0)
 
   return (
     <div className="space-y-6 max-w-4xl">
@@ -39,7 +36,7 @@ export function RevenueSummaryPage() {
       {/* Total */}
       <div className="bg-white rounded-xl border border-gray-100 p-6 shadow-card">
         <p className="text-sm text-gray-500 mb-1">Total Revenue</p>
-        <p className="text-4xl font-bold text-gray-800">${revenue.total.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
+        <p className="text-4xl font-bold text-gray-800">${(totalChannelRevenue + totalManualRevenue).toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
       </div>
 
       {/* Revenue form + chart */}

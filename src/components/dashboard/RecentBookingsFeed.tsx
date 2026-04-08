@@ -22,7 +22,7 @@ export function RecentBookingsFeed({ bookings }: RecentBookingsFeedProps) {
       <h3 className="text-sm font-semibold text-gray-700 mb-4">Recent Bookings</h3>
       <div className="space-y-3">
         {bookings.map(booking => {
-          const sourceColor = PLATFORM_COLORS[booking.source] ?? '#888'
+          const sourceColor = PLATFORM_COLORS[booking.source as keyof typeof PLATFORM_COLORS] ?? '#888'
           return (
             <div key={booking.id} className="flex items-start gap-3 py-3 border-b border-gray-50 last:border-0">
               {/* Source badge */}

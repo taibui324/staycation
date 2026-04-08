@@ -30,8 +30,9 @@ export function useRealtimeMetrics(onMetric: (metric: DailyMetric) => void) {
   const queryClient = useQueryClient()
 
   return metricsService.subscribeToMetricUpdates((metric) => {
-    queryClient.setQueryData<unknown>(['metrics'], (old) => {
+    queryClient.setQueryData<unknown>(['metrics'], (old: unknown) => {
       // Simple invalidation on new metric
+      void metric
       return old
     })
     onMetric(metric)
