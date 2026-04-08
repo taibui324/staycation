@@ -59,22 +59,32 @@ export function KanbanView({ filters, onTaskClick }: KanbanViewProps) {
     const activeId = active.id as string
     const overId = over.id as string
 
+    // Find which column the task is currently in
+    const sourceColumn = board.columns.find(c => c.tasks.some(t => t.id === activeId))
     const overColumn = board.columns.find(c => c.id === overId)
+    const overTaskColumn = board.columns.find(c => c.tasks.some(t => t.id === overId))
+
+    // Same-column: dropped on column background → use current position or end
     if (overColumn) {
-      moveTask.mutate({
-        taskId: activeId,
-        targetColumnId: overId,
-        position: overColumn.tasks.length,
-      })
+      const task = sourceColumn?.tasks.find(t => t.id === activeId)
+      const isSameColumn = sourceColumn?.id === overColumn.id
+      const samePosition = isSameColumn && task && overColumn.tasks.indexOf(task) === overColumn.tasks.length
+      if (!isSameColumn || !samePosition) {
+        moveTask.mutate({
+          taskId: activeId,
+          targetColumnId: overColumn.id,
+          position: overColumn.tasks.length,
+        })
+      }
       return
     }
 
-    const targetColumn = board.columns.find(c => c.tasks.some(t => t.id === overId))
-    if (targetColumn) {
-      const overIndex = targetColumn.tasks.findIndex(t => t.id === overId)
+    // Cross-column: dropped on a task card
+    if (overTaskColumn) {
+      const overIndex = overTaskColumn.tasks.findIndex(t => t.id === overId)
       moveTask.mutate({
         taskId: activeId,
-        targetColumnId: targetColumn.id,
+        targetColumnId: overTaskColumn.id,
         position: overIndex >= 0 ? overIndex : 0,
       })
     }

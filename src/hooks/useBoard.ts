@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { boardService, moveTaskOptimistic } from '@/services/board'
+import toast from 'react-hot-toast'
 import type { Board, CreateColumnInput, UpdateColumnInput, CreateTaskInput, UpdateTaskInput } from '@/types'
 
 export function useBoard() {
@@ -94,6 +95,7 @@ export function useMoveTask() {
       if (context?.previous) {
         qc.setQueryData(['board'], context.previous)
       }
+      toast.error('Failed to move task. Changes reverted.')
     },
 
     onSettled: () => {

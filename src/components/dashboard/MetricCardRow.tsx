@@ -9,9 +9,30 @@ interface MetricCardRowProps {
   dateRange: DateRange
 }
 
+function SkeletonCard() {
+  return (
+    <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-card animate-pulse">
+      <div className="flex items-center gap-2 mb-3">
+        <div className="w-8 h-8 rounded-lg bg-gray-200" />
+        <div className="w-24 h-4 bg-gray-200 rounded" />
+      </div>
+      <div className="w-16 h-8 bg-gray-200 rounded mb-3" />
+      <div className="w-full h-10 bg-gray-100 rounded" />
+    </div>
+  )
+}
+
 export function MetricCardRow({ dateRange }: MetricCardRowProps) {
-  const { data: channels } = useConnectedChannels()
-  const { data: metricsData } = useMetrics(dateRange)
+  const { data: channels, isLoading: channelsLoading } = useConnectedChannels()
+  const { data: metricsData, isLoading: metricsLoading } = useMetrics(dateRange)
+
+  if (channelsLoading || metricsLoading) {
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        {Array.from({ length: 5 }).map((_, i) => <SkeletonCard key={i} />)}
+      </div>
+    )
+  }
 
   if (!channels?.length) {
     return (

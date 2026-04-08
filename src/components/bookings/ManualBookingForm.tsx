@@ -12,10 +12,14 @@ interface ValidationErrors {
 function validate(input: Partial<ManualBookingInput>): ValidationErrors {
   const errors: ValidationErrors = {}
   if (!input.guest_name?.trim()) errors.guest_name = 'Guest name is required'
+  if (input.guest_count !== undefined && input.guest_count < 1)
+    errors.guest_name = 'Guest count must be at least 1'
   if (!input.check_in) errors.check_in = 'Check-in date is required'
   if (!input.check_out) errors.check_out = 'Check-out date is required'
   if (input.check_in && input.check_out && input.check_in >= input.check_out)
     errors.check_out = 'Check-out must be after check-in'
+  if (input.revenue !== undefined && input.revenue < 0)
+    errors.guest_name = 'Revenue cannot be negative'
   return errors
 }
 
