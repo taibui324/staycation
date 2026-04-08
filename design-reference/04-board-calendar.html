@@ -1,0 +1,97 @@
+<!-- Board - Calendar (Airbnb Style / Modern Curator) -->
+<!-- Color System: Material You + Airbnb Brand (Manrope font, surface-container color ramp) -->
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-secondary-container":"#710920","on-primary-container":"#fffbff","on-error":"#ffffff",
+                "surface-container-high":"#eae7e7","inverse-primary":"#ffb2b6","secondary":"#a73544",
+                "on-tertiary":"#ffffff","surface-container-low":"#f6f3f2","tertiary-fixed-dim":"#62dca3",
+                "background":"#fcf9f8","secondary-fixed-dim":"#ffb2b6","on-background":"#1b1c1c",
+                "on-primary-fixed-variant":"#920029","surface-container-lowest":"#ffffff",
+                "secondary-fixed":"#ffdada","on-tertiary-container":"#f6fff6","primary-container":"#e21e4a",
+                "on-tertiary-fixed-variant":"#005234","surface-variant":"#e5e2e1","surface-container":"#f0eded",
+                "surface-bright":"#fcf9f8","primary-fixed":"#ffdada","outline":"#906f70","on-primary":"#ffffff",
+                "tertiary":"#006a45","on-tertiary-fixed":"#002113","secondary-container":"#fd7682",
+                "inverse-surface":"#303030","outline-variant":"#e5bdbe","primary":"#ba0036",
+                "inverse-on-surface":"#f3f0ef","on-surface":"#1b1c1c","tertiary-fixed":"#80f9bd",
+                "error":"#ba1a1a","tertiary-container":"#008558","error-container":"#ffdad6",
+                "on-primary-fixed":"#40000d","on-secondary":"#ffffff","surface-tint":"#be0038",
+                "surface-container-highest":"#e5e2e1","on-secondary-fixed":"#40000d",
+                "on-secondary-fixed-variant":"#871d2f","surface":"#fcf9f8","on-surface-variant":"#5c3f41",
+                "on-error-container":"#93000a","primary-fixed-dim":"#ffb2b6","surface-dim":"#dcd9d9"
+            },
+            borderRadius: {"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","xxl":"20px","full":"9999px"},
+            fontFamily: {"headline":["Manrope"],"body":["Manrope"],"label":["Manrope"]}
+        },
+    },
+}
+</script>
+<style>
+.ambient-shadow {
+    box-shadow: 0px 4px 10px rgba(27,28,28,0.02),
+                0px 10px 30px rgba(27,28,28,0.04),
+                0px 20px 50px rgba(186,0,54,0.02);
+}
+.material-symbols-outlined { font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+.fill-icon { font-variation-settings: 'FILL' 1; }
+</style>
+</head>
+<!-- NOTE: Calendar view uses same Kanban shell structure with Calendar toggle active.
+     This file is a placeholder showing the calendar layout structure. -->
+<body class="bg-surface font-body text-on-surface antialiased min-h-screen flex items-center justify-center p-6">
+<!-- Decorative background blobs -->
+<div class="fixed top-0 left-0 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+<div class="fixed bottom-0 right-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+<!-- Calendar View Placeholder -->
+<div class="w-full max-w-3xl flex flex-col items-center text-center space-y-8">
+<div class="w-16 h-16 bg-primary flex items-center justify-center rounded-xl shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings:'FILL'1">calendar_month</span>
+</div>
+<h2 class="text-4xl font-extrabold tracking-tight text-on-surface font-headline">Board - Calendar View</h2>
+<p class="text-on-surface-variant text-lg max-w-md leading-relaxed">Weekly agenda view — bookings as colored blocks from check-in to check-out date. Tasks with due dates as smaller events. Toggle between Kanban and Calendar views.</p>
+<!-- Visual placeholder: calendar week grid preview -->
+<div class="w-full bg-surface-container-lowest rounded-xxl p-8 ambient-shadow border border-outline-variant/5">
+<div class="grid grid-cols-7 gap-2 mb-4">
+<div class="text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Mon</div>
+<div class="text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Tue</div>
+<div class="text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Wed</div>
+<div class="text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Thu</div>
+<div class="text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Fri</div>
+<div class="text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Sat</div>
+<div class="text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Sun</div>
+</div>
+<!-- Airbnb booking block spanning Mon-Thu -->
+<div class="w-full bg-[#ff5a5f] rounded-xl p-3 mb-2 text-white">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold">Alexandre J.</span>
+<span class="text-[10px] opacity-80">Check-in Mar 15</span>
+</div>
+</div>
+<!-- Booking.com booking block spanning Wed-Sun -->
+<div class="w-full bg-[#003580] rounded-xl p-3 mb-2 text-white">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold">Sarah Chen</span>
+<span class="text-[10px] opacity-80">Booking.com</span>
+</div>
+</div>
+<!-- Task events -->
+<div class="w-full bg-surface-container rounded-lg p-2 mb-1 border-l-2 border-[#8b5cf6]">
+<span class="text-[10px] font-medium text-on-surface">Review deck</span>
+</div>
+<div class="w-full bg-surface-container rounded-lg p-2 border-l-2 border-tertiary-container">
+<span class="text-[10px] font-medium text-on-surface">Post on IG</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant/60">Calendar view implemented via react-big-calendar with custom event renderer</p>
+</div>
+</body></html>

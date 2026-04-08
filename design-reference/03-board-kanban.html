@@ -1,0 +1,260 @@
+<!-- Board - Kanban (Airbnb Style / Modern Curator) -->
+<!-- Color System: Material You + Airbnb Brand (Manrope font, surface-container color ramp) -->
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-secondary-container":"#710920","on-primary-container":"#fffbff","on-error":"#ffffff",
+                "surface-container-high":"#eae7e7","inverse-primary":"#ffb2b6","secondary":"#a73544",
+                "on-tertiary":"#ffffff","surface-container-low":"#f6f3f2","tertiary-fixed-dim":"#62dca3",
+                "background":"#fcf9f8","secondary-fixed-dim":"#ffb2b6","on-background":"#1b1c1c",
+                "on-primary-fixed-variant":"#920029","surface-container-lowest":"#ffffff",
+                "secondary-fixed":"#ffdada","on-tertiary-container":"#f6fff6","primary-container":"#e21e4a",
+                "on-tertiary-fixed-variant":"#005234","surface-variant":"#e5e2e1","surface-container":"#f0eded",
+                "surface-bright":"#fcf9f8","primary-fixed":"#ffdada","outline":"#906f70","on-primary":"#ffffff",
+                "tertiary":"#006a45","on-tertiary-fixed":"#002113","secondary-container":"#fd7682",
+                "inverse-surface":"#303030","outline-variant":"#e5bdbe","primary":"#ba0036",
+                "inverse-on-surface":"#f3f0ef","on-surface":"#1b1c1c","tertiary-fixed":"#80f9bd",
+                "error":"#ba1a1a","tertiary-container":"#008558","error-container":"#ffdad6",
+                "on-primary-fixed":"#40000d","on-secondary":"#ffffff","surface-tint":"#be0038",
+                "surface-container-highest":"#e5e2e1","on-secondary-fixed":"#40000d",
+                "on-secondary-fixed-variant":"#871d2f","surface":"#fcf9f8","on-surface-variant":"#5c3f41",
+                "on-error-container":"#93000a","primary-fixed-dim":"#ffb2b6","surface-dim":"#dcd9d9"
+            },
+            borderRadius: {"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+            fontFamily: {"headline":["Manrope"],"body":["Manrope"],"label":["Manrope"]}
+        },
+    },
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+body { font-family: 'Manrope', sans-serif; }
+.ambient-shadow {
+    box-shadow: 0px 4px 10px rgba(27,28,28,0.02),
+                0px 10px 30px rgba(27,28,28,0.04),
+                0px 20px 50px rgba(186,0,54,0.02);
+}
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 hidden lg:flex flex-col border-r-0 bg-[#fcf9f8] dark:bg-[#1b1c1c] fixed left-0 top-0 z-40">
+<div class="flex flex-col p-6 space-y-4">
+<div class="flex items-center space-x-3 mb-8">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings:'FILL'1">museum</span>
+</div>
+<div>
+<h2 class="font-black text-[#ba0036] text-lg leading-tight">The Curator</h2>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Premium Edition</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 text-[#1b1c1c] dark:text-[#fcf9f8] opacity-70 hover:bg-[#ba0036]/10 transition-colors rounded-lg font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+<a class="flex items-center space-x-3 px-4 py-3 bg-[#ba0036] text-white rounded-lg font-manrope text-sm font-medium translate-x-1 duration-200 shadow-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings:'FILL'1">pinboard</span><span>Board</span></a>
+<a class="flex items-center space-x-3 px-4 py-3 text-[#1b1c1c] dark:text-[#fcf9f8] opacity-70 hover:bg-[#ba0036]/10 transition-colors rounded-lg font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">settings</span><span>Settings</span></a>
+</nav>
+<div class="pt-8">
+<button class="w-full py-4 bg-primary text-white rounded-xl font-bold flex items-center justify-center space-x-2 hover:-translate-y-1 transition-transform shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">add</span><span>New Exhibit</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 min-h-screen flex flex-col relative overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-0 lg:left-64 z-50 bg-[#fcf9f8]/70 dark:bg-[#1b1c1c]/70 backdrop-blur-xl transition-colors">
+<div class="flex justify-between items-center px-8 py-4 max-w-full">
+<div class="flex items-center space-x-8">
+<h1 class="text-2xl font-extrabold text-[#ba0036] dark:text-[#e21e4a] tracking-tight font-headline">My Board</h1>
+<!-- View Toggle -->
+<div class="hidden md:flex bg-surface-container p-1 rounded-full border-none shadow-inner">
+<button class="px-6 py-1.5 rounded-full bg-primary text-on-primary text-xs font-bold transition-all shadow-sm">Kanban</button>
+<button class="px-6 py-1.5 rounded-full text-on-surface-variant text-xs font-medium hover:text-on-surface transition-all">Calendar</button>
+</div>
+</div>
+<div class="flex items-center space-x-6">
+<div class="flex items-center -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1WPMpPclAob_2kbyJ36Qt6VdNwQbleRc9pKID8UTynfaEb81NJ8j8KmMkE3aJUmFbpgbKm1RhgmUgsJDukSuqgDZtmE_XpIWpj-7TyxyNjPlP_x9nBYOlj6P2vXiBSddiQlMVMBE-1hT-rJd9Vhb27lK1ern8whJ2kIJsXqbS1bbyGkhZ0ae7ZsrPqCWiRzkyYk4V8zUa0tA7grbDCSKE5l2_SzL5t09IDg0xopfsRZsofXUNRzQeLUZ2CIxYdOCHWaFUmv3N1g" alt="User"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_ktdT54TMl2cxLBDFMx6LtIl0SsJ_ZGU8fEZBWP69A1YNnVTgFUtM9QuJ65cMvrZHJVBQLuiVnlZkF4x2v6uZXuN1rahJphXuaFT0ugw82gouiZ06ogp7Tc0X2AOj2p5zK8JJH3BFiiv4RfmsbtadHP5_pNBvc4ULT658dkPiZslbRV9helJ2xj2R78pcih2OUoCI6D7ZobajRgnzLJtofJi1nhCg0zYpIzvMSAM8ODypPuwa0Sq8VfKfjZau7PjULXID3M7HDw" alt="User"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">+4</div>
+</div>
+<button class="text-[#1b1c1c]/60 dark:text-[#fcf9f8]/60 hover:text-[#ba0036] transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Canvas Body -->
+<div class="mt-24 px-8 pb-12 flex flex-col space-y-10 max-w-[1600px]">
+<!-- Filter & Input Section -->
+<section class="flex flex-col space-y-6">
+<div class="flex items-center space-x-3 overflow-x-auto hide-scrollbar py-1">
+<button class="px-5 py-2 bg-primary text-on-primary text-sm font-semibold rounded-[14px] shadow-md shadow-primary/10 whitespace-nowrap">All Items</button>
+<button class="px-5 py-2 bg-surface-container-lowest text-on-surface-variant text-sm font-medium rounded-[14px] hover:bg-surface-container transition-colors whitespace-nowrap">Content</button>
+<button class="px-5 py-2 bg-surface-container-lowest text-on-surface-variant text-sm font-medium rounded-[14px] hover:bg-surface-container transition-colors whitespace-nowrap">Operations</button>
+<button class="px-5 py-2 bg-surface-container-lowest text-on-surface-variant text-sm font-medium rounded-[14px] hover:bg-surface-container transition-colors whitespace-nowrap">Review</button>
+<div class="h-6 w-px bg-outline-variant/30 mx-2"></div>
+<button class="flex items-center space-x-2 px-4 py-2 text-on-surface-variant text-sm font-medium rounded-[14px] border border-outline-variant/20">
+<span class="material-symbols-outlined text-sm">tune</span><span>More Filters</span>
+</button>
+</div>
+<!-- Ideas Input Bar -->
+<div class="relative w-full group">
+<div class="absolute inset-y-0 left-6 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary/60">lightbulb</span>
+</div>
+<input class="w-full bg-surface-container-lowest rounded-2xl py-6 pl-16 pr-8 border-none ambient-shadow focus:ring-0 focus:outline-none text-on-surface placeholder:text-on-surface-variant/40 font-medium text-lg transition-all focus:scale-[1.005]" placeholder="Quick drop an idea into the board..." type="text"/>
+<div class="absolute inset-y-0 right-6 flex items-center">
+<button class="bg-primary-container/10 text-primary px-4 py-2 rounded-xl text-sm font-bold flex items-center space-x-1">
+<span>Cmd + K</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Board Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6 items-start">
+<!-- Ideas Column -->
+<div class="flex flex-col space-y-4 min-w-[280px]">
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline font-bold text-on-surface flex items-center space-x-2"><span>Ideas</span><span class="bg-surface-container text-on-surface-variant text-[11px] px-2 py-0.5 rounded-full">8</span></h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">add</span></button>
+</div>
+<div class="bg-surface-container-lowest rounded-[14px] p-5 ambient-shadow border-l-4 border-tertiary-container relative group cursor-grab">
+<div class="absolute right-3 top-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant/40 text-lg">drag_indicator</span>
+</div>
+<div class="flex items-center space-x-1 mb-3">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-[10px] font-bold text-tertiary uppercase tracking-wider">Concept</span>
+</div>
+<h4 class="font-bold text-on-surface mb-4 leading-snug">Visual language for 'Neo-Minimal' collection</h4>
+<div class="flex justify-between items-center">
+<div class="flex items-center space-x-1 text-on-surface-variant text-[11px] font-medium">
+<span class="material-symbols-outlined text-sm">calendar_today</span><span>Sep 12</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-[14px] p-5 ambient-shadow border-l-4 border-secondary-container relative group cursor-grab">
+<h4 class="font-bold text-on-surface mb-4 leading-snug">Q3 Strategy Deck for stakeholders</h4>
+<div class="flex justify-between items-center">
+<div class="flex items-center space-x-1 text-error text-[11px] font-bold bg-error-container/20 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-sm">schedule</span><span>Urgent</span></div>
+<span class="material-symbols-outlined text-on-surface-variant/30 text-lg">attachment</span>
+</div>
+</div>
+</div>
+<!-- To Do Column -->
+<div class="flex flex-col space-y-4 min-w-[280px]">
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline font-bold text-on-surface flex items-center space-x-2"><span>To Do</span><span class="bg-surface-container text-on-surface-variant text-[11px] px-2 py-0.5 rounded-full">3</span></h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">add</span></button>
+</div>
+<div class="bg-surface-container-lowest rounded-[14px] p-5 ambient-shadow border-l-4 border-primary relative group cursor-grab">
+<div class="flex items-center space-x-1 mb-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-[10px] font-bold text-primary uppercase tracking-wider">Priority</span>
+</div>
+<h4 class="font-bold text-on-surface mb-2 leading-snug">Finalize lighting specs for Main Hall</h4>
+<p class="text-on-surface-variant text-xs line-clamp-2 mb-4">Ensure the warm dimmable LED tracks are compatible with the new controller.</p>
+<div class="flex justify-between items-center">
+<div class="flex items-center space-x-2">
+<div class="bg-surface-container px-2 py-0.5 rounded-md text-[10px] font-bold text-on-surface-variant">OPS-402</div>
+</div>
+<img class="w-6 h-6 rounded-full border border-surface-container-lowest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYvnV6DJikZ3lhIcH-E-iRVVsDc1Jci-y6djtHE6STQUreyQL80pX3ef36osSR41nUcrbwLaathwYu64IghCfFD-kIaMapDSgzJTJ27JJcT2Litapz3XWlN1XZQ1V_mBnzidwxuNRenk_ro2D4cCIR4EHsDWwc2gE1H6Ni2nkNLUNnV9cVW9hR5-c_mjUxsTIQ0I31ckCB3PrsDqGKx13nygU5orr7lnmnE3eOWD76wVq-dzAVHH023E-WdiJWhwrpA5Ny8mdafg" alt="User"/>
+</div>
+</div>
+</div>
+<!-- In Progress Column -->
+<div class="flex flex-col space-y-4 min-w-[280px]">
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline font-bold text-on-surface flex items-center space-x-2"><span>In Progress</span><span class="bg-surface-container text-on-surface-variant text-[11px] px-2 py-0.5 rounded-full">2</span></h3>
+</div>
+<div class="bg-surface-container-lowest rounded-[14px] p-0 overflow-hidden ambient-shadow border-l-4 border-[#8b5cf6] relative group cursor-grab">
+<div class="h-32 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAULAgEz3_Md1GX5XftFusF6HvTtuahnvhKC46a72WwYtUSlMpugbt-8433jjDriWwGjKqIB2yaPRafZTqm9GNhFFdG2w9XRLVjrXk4FVxrPb3yEw3XKD8hUxVfraDEmGpbDFGhsHJphe0j9GWTLP9pkd4JL7hYbdNYS7HTZZRHm487rwfA8mZdCnM0E9Lc06p5m1XepggPzXGvMzPxXX5g3HXwMnarUhxFr_MU2yiQxhmZNF3ntX7tyg6NRNLJm0gm6phVeO1vpw" alt="Art"/>
+</div>
+<div class="p-5">
+<div class="flex items-center space-x-1 mb-3">
+<div class="w-2 h-2 rounded-full bg-[#8b5cf6]"></div>
+<span class="text-[10px] font-bold text-[#8b5cf6] uppercase tracking-wider">Design</span>
+</div>
+<h4 class="font-bold text-on-surface mb-4 leading-snug">Blueprint audit: East Wing Gallery</h4>
+<div class="flex justify-between items-center">
+<div class="flex items-center -space-x-1.5">
+<img class="w-6 h-6 rounded-full border border-surface-container-lowest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUM3pSoTOvnLDYcE-t8nb5d6U4E3XQDk-wXNYm_1W4M5mZrY79nICtyttLQ_vr80gsGzn56SwBu60UeTuBct7nOH-SU_e8j-CNcOFeP5_PTZzLFKI7Ob721WyvXAJMnVZNgQ0iYSF8wDx8EgrBtAwi-VKcnnP-DJ_7lGWL7_f3JBONRmVAu_QojGIMGgvhYSk3gUa2LNiCHHRhcb7fLRRN-LIHYY9v7l3spG3RWqu8RftQ4hrUnFyWh_iym69RlBVDq3bpL_R1Ow" alt="User"/>
+<img class="w-6 h-6 rounded-full border border-surface-container-lowest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN7i6vyBzjTy-iksovPZlojvheQCLT1w6J1wRSfs798p_aiJWVHbJ8TItFYxj8QzxvZPK0-GDut0UiORn0tTes0sy4yexGvdCetBOecsql_2fu09gh7ETuPpAcS9o5I0S6p7nTCqLPJ5hoGs6mcuzN8bKhM5hu0SQ9lGtkraKebaCGConSLrths8Pg_7qE8sPtay9JMuqZyThsT4yHObhM41HYda9DUtadJckRZ9O_cgCk9UhRMZafewl1eXOCMPq_VGVRHiHyQA" alt="User"/>
+</div>
+<div class="w-8 h-8 rounded-full border border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">chat_bubble</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Review Column -->
+<div class="flex flex-col space-y-4 min-w-[280px]">
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline font-bold text-on-surface flex items-center space-x-2"><span>Review</span><span class="bg-surface-container text-on-surface-variant text-[11px] px-2 py-0.5 rounded-full">1</span></h3>
+</div>
+<div class="bg-surface-container-lowest rounded-[14px] p-5 ambient-shadow border-l-4 border-amber-500 relative group cursor-grab">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center space-x-1">
+<div class="w-2 h-2 rounded-full bg-amber-500"></div>
+<span class="text-[10px] font-bold text-amber-500 uppercase tracking-wider">Legal</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-bold">2 days left</span>
+</div>
+<h4 class="font-bold text-on-surface mb-4 leading-snug">Insurance liability waiver - Art fair 2024</h4>
+<div class="flex items-center space-x-2">
+<button class="flex-1 py-2 bg-surface-container rounded-lg text-[11px] font-bold text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors">View Doc</button>
+<button class="w-8 h-8 flex items-center justify-center bg-surface-container rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">more_horiz</span></button>
+</div>
+</div>
+</div>
+<!-- Done Column -->
+<div class="flex flex-col space-y-4 min-w-[280px]">
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline font-bold text-on-surface flex items-center space-x-2"><span>Done</span><span class="bg-surface-container text-on-surface-variant text-[11px] px-2 py-0.5 rounded-full">12</span></h3>
+</div>
+<div class="bg-surface-container-lowest opacity-60 rounded-[14px] p-5 ambient-shadow border-l-4 border-tertiary relative group">
+<div class="flex items-center space-x-1 mb-3">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings:'FILL'1">check_circle</span>
+<span class="text-[10px] font-bold text-tertiary uppercase tracking-wider">Shipped</span>
+</div>
+<h4 class="font-bold text-on-surface mb-2 leading-snug line-through opacity-50">Press release: 'Aether' Launch</h4>
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center text-[10px] font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-sm mr-1">history</span><span>Aug 28</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB -->
+<div class="fixed bottom-8 right-8 z-50 flex flex-col items-end space-y-3">
+<button class="group flex items-center space-x-3 bg-primary text-white p-4 rounded-2xl shadow-xl hover:-translate-y-1 transition-all">
+<span class="font-bold text-sm overflow-hidden w-0 group-hover:w-20 transition-all duration-300 whitespace-nowrap">Add task</span>
+<span class="material-symbols-outlined">add_task</span>
+</button>
+</div>
+</body></html>

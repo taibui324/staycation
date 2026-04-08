@@ -1,0 +1,133 @@
+<!-- Channel Connect Page (Airbnb Style / Modern Curator) -->
+<!-- Color System: Material You + Airbnb Brand (Manrope font, surface-container color ramp) -->
+<!-- Note: This file shows the standalone channel connect/onboarding page without background overlay -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-secondary-container":"#710920","on-primary-container":"#fffbff","on-error":"#ffffff",
+                "surface-container-high":"#eae7e7","inverse-primary":"#ffb2b6","secondary":"#a73544",
+                "on-tertiary":"#ffffff","surface-container-low":"#f6f3f2","tertiary-fixed-dim":"#62dca3",
+                "background":"#fcf9f8","secondary-fixed-dim":"#ffb2b6","on-background":"#1b1c1c",
+                "on-primary-fixed-variant":"#920029","surface-container-lowest":"#ffffff",
+                "secondary-fixed":"#ffdada","on-tertiary-container":"#f6fff6","primary-container":"#e21e4a",
+                "on-tertiary-fixed-variant":"#005234","surface-variant":"#e5e2e1","surface-container":"#f0eded",
+                "surface-bright":"#fcf9f8","primary-fixed":"#ffdada","outline":"#906f70","on-primary":"#ffffff",
+                "tertiary":"#006a45","on-tertiary-fixed":"#002113","secondary-container":"#fd7682",
+                "inverse-surface":"#303030","outline-variant":"#e5bdbe","primary":"#ba0036",
+                "inverse-on-surface":"#f3f0ef","on-surface":"#1b1c1c","tertiary-fixed":"#80f9bd",
+                "error":"#ba1a1a","tertiary-container":"#008558","error-container":"#ffdad6",
+                "on-primary-fixed":"#40000d","on-secondary":"#ffffff","surface-tint":"#be0036",
+                "surface-container-highest":"#e5e2e1","on-secondary-fixed":"#40000d",
+                "on-secondary-fixed-variant":"#871d2f","surface":"#fcf9f8","on-surface-variant":"#5c3f41",
+                "on-error-container":"#93000a","primary-fixed-dim":"#ffb2b6","surface-dim":"#dcd9d9"
+            },
+            borderRadius: {"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","xxl":"20px","full":"9999px"},
+            fontFamily: {"headline":["Manrope"],"body":["Manrope"],"label":["Manrope"]}
+        },
+    },
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+.fill-icon { font-variation-settings: 'FILL' 1; }
+body { font-family: 'Manrope', sans-serif; }
+.ambient-shadow {
+    box-shadow: 0px 4px 10px rgba(27,28,28,0.02),
+                0px 10px 30px rgba(27,28,28,0.04),
+                0px 20px 50px rgba(186,0,54,0.02);
+}
+</style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased min-h-screen flex items-center justify-center p-6">
+<!-- Decorative background blobs -->
+<div class="fixed top-0 left-0 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+<div class="fixed bottom-0 right-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+<!-- Channel Connect Page Content -->
+<main class="w-full max-w-lg flex flex-col items-center">
+<!-- Logo & Header Section -->
+<header class="text-center mb-12">
+<div class="mb-8 flex justify-center">
+<div class="w-16 h-16 bg-primary flex items-center justify-center rounded-xl shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings:'FILL'1">hub</span>
+</div>
+</div>
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-3 font-headline">Connect your channels</h1>
+<p class="text-on-surface-variant text-lg max-w-xs mx-auto leading-relaxed">Sync your editorial ecosystem to begin the curation process.</p>
+</header>
+<!-- Channel List -->
+<div class="w-full space-y-4 mb-12">
+<!-- Connected State Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xxl ambient-shadow flex items-center justify-between border border-transparent hover:-translate-y-1 transition-transform duration-300">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img alt="Instagram" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJCuo6NkzsZtVdZdh9TwJjGz2vkSJUXNreqq3I0fww3CNv9zO8bvwS-cxkwWTY3-e4CaDTY5elC20hJQ9dJ4WO2SH3BSDZz1ED3Ae9bZH-CRnCvJCANQGf-fV9jZ63165psnZIYHtRVnCmIbYZAwxfPx29oEIm_jn3z0lnDu3dNOlEI8f5BnP0zE3Ums8oHY4BWCpVmWHNvqzA9Qomk_u38SYLCGHIYV367YIluHGZTMLzqhbvghgFfibbfLCRvBJ7c-HBzioTBQ" alt="Instagram"/>
+</div>
+<div>
+<h3 class="font-semibold text-on-surface">Instagram</h3>
+<p class="text-xs text-primary font-medium">Synced 2m ago</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined fill-icon text-2xl" style="font-variation-settings:'FILL'1">check_circle</span>
+</div>
+</div>
+<!-- Connect State Card (Pinterest) -->
+<div class="bg-surface-container-lowest p-5 rounded-xxl ambient-shadow flex items-center justify-between border border-transparent hover:-translate-y-1 transition-transform duration-300">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img alt="Pinterest" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeMOYY1OHc0R7CrHUc37hlO5yjIcKApZoRZtUbMzfay17r0ZQm_7rbquxjMn1OEDxyMLaHNqzGPOcyQ4lGRagSBedXs8G0k0wykzxWysnwjJkLLUo_zUydQ_xTRSO3mvXOY-v07NG2kioRRYZNXRNd65EzrH-xwgel_InLlpw2J-fIgyMJljYZ8s7a39WM7g7a8mcrXbkl-s0tMNlA2n33rylznTer5kfeEJ1q6NTWzlGqUiRqYocKbYViM3fg0PNBYUE4D3UBnQ" alt="Pinterest"/>
+</div>
+<div>
+<h3 class="font-semibold text-on-surface">Pinterest</h3>
+<p class="text-xs text-on-surface-variant">Import boards &amp; pins</p>
+</div>
+</div>
+<button class="bg-[#1b1c1c] text-white px-5 py-2 rounded-lg text-sm font-bold tracking-wide active:scale-95 transition-all">Connect</button>
+</div>
+<!-- TikTok -->
+<div class="bg-surface-container-lowest p-5 rounded-xxl ambient-shadow flex items-center justify-between border border-transparent hover:-translate-y-1 transition-transform duration-300">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img alt="TikTok" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSe_LYE5c3YMiYeKBJzTXdEuYiKfCO5oVi8xQCBIchbOrpxujrOaqhkAyVzoYc6vcC45uJo7sdIyZsYaRkABC_JwWK6SS3vSu-vzhWBr7LAYQujkYHbZwAoUERgzSbX8OJhLNfaVILwlG_hB_48E3eAjRSpSZkyfZN1PTCn5SxCCbzuEK5hVIEnAQOWeVVdkSeC_cQ7Qmp4nXst6h5NcuoDp1Pc8Ini0qlEgJ_-1xntBIKjuG9JxJpHC0_nlg1t5QSo2oaorh3Sw" alt="TikTok"/>
+</div>
+<div>
+<h3 class="font-semibold text-on-surface">TikTok</h3>
+<p class="text-xs text-on-surface-variant">Sync creative assets</p>
+</div>
+</div>
+<button class="bg-[#1b1c1c] text-white px-5 py-2 rounded-lg text-sm font-bold tracking-wide active:scale-95 transition-all">Connect</button>
+</div>
+<!-- YouTube -->
+<div class="bg-surface-container-lowest p-5 rounded-xxl ambient-shadow flex items-center justify-between border border-transparent hover:-translate-y-1 transition-transform duration-300">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img alt="YouTube" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp025aV2y41BBVcK5Qde95eZaSCaBlwYeSD934yXsLgrMtnUQen69Rqqe1ExuvJTOKfS85r-_AdzX2uh8bjZxy0cqGUoZ_nxw8YQ2iiFZ8lDHfliJCDVb6UtsX_TVcoD1ljUGDYlBBanccrE8t8LYT6w1gHd8igu7ma2-EQjgNbdzsStgT10g6TNL_1eCF8ssRyNvc_6la0RiSlrZXXW7y87Lp9LOKNk0PZzJ32uF-I-92ZjjvBEwN08ZgWHPbdbucdeCCiIeyGw" alt="YouTube"/>
+</div>
+<div>
+<h3 class="font-semibold text-on-surface">YouTube</h3>
+<p class="text-xs text-on-surface-variant">Curation of long-form</p>
+</div>
+</div>
+<button class="bg-[#1b1c1c] text-white px-5 py-2 rounded-lg text-sm font-bold tracking-wide active:scale-95 transition-all">Connect</button>
+</div>
+</div>
+<!-- Footer CTA -->
+<footer class="w-full mt-auto">
+<button class="w-full h-12 bg-primary text-white rounded-lg font-bold text-sm tracking-widest flex items-center justify-center gap-2 shadow-lg shadow-primary/10 hover:-translate-y-1 active:scale-[0.98] transition-all duration-200">
+GO TO DASHBOARD
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<p class="text-center text-xs text-on-surface-variant mt-6 opacity-60">You can add or remove channels at any time in settings.</p>
+</footer>
+</main>
+</body></html>

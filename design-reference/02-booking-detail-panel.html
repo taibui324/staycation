@@ -1,0 +1,161 @@
+<!-- Booking Detail Panel (Airbnb Style / Modern Curator) -->
+<!-- Color System: Material You + Airbnb Brand (Manrope font, surface-container color ramp) -->
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-secondary-container":"#710920","on-primary-container":"#fffbff","on-error":"#ffffff",
+                "surface-container-high":"#eae7e7","inverse-primary":"#ffb2b6","secondary":"#a73544",
+                "on-tertiary":"#ffffff","surface-container-low":"#f6f3f2","tertiary-fixed-dim":"#62dca3",
+                "background":"#fcf9f8","secondary-fixed-dim":"#ffb2b6","on-background":"#1b1c1c",
+                "on-primary-fixed-variant":"#920029","surface-container-lowest":"#ffffff",
+                "secondary-fixed":"#ffdada","on-tertiary-container":"#f6fff6","primary-container":"#e21e4a",
+                "on-tertiary-fixed-variant":"#005234","surface-variant":"#e5e2e1","surface-container":"#f0eded",
+                "surface-bright":"#fcf9f8","primary-fixed":"#ffdada","outline":"#906f70","on-primary":"#ffffff",
+                "tertiary":"#006a45","on-tertiary-fixed":"#002113","secondary-container":"#fd7682",
+                "inverse-surface":"#303030","outline-variant":"#e5bdbe","primary":"#ba0036",
+                "inverse-on-surface":"#f3f0ef","on-surface":"#1b1c1c","tertiary-fixed":"#80f9bd",
+                "error":"#ba1a1a","tertiary-container":"#008558","error-container":"#ffdad6",
+                "on-primary-fixed":"#40000d","on-secondary":"#ffffff","surface-tint":"#be0038",
+                "surface-container-highest":"#e5e2e1","on-secondary-fixed":"#40000d",
+                "on-secondary-fixed-variant":"#871d2f","surface":"#fcf9f8","on-surface-variant":"#5c3f41",
+                "on-error-container":"#93000a","primary-fixed-dim":"#ffb2b6","surface-dim":"#dcd9d9"
+            },
+            borderRadius: {"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+            fontFamily: {"headline":["Manrope"],"body":["Manrope"],"label":["Manrope"]}
+        },
+    },
+}
+</script>
+<style>
+body { font-family: 'Manrope', sans-serif; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+</style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex justify-end">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#fcf9f8]/70 backdrop-blur-xl flex justify-between items-center px-8 py-4 max-w-full shadow-[0_4px_10px_rgba(27,28,28,0.02),0_10px_30px_rgba(27,28,28,0.04)]">
+<div class="text-2xl font-extrabold text-[#ba0036] tracking-tight">Modern Curator</div>
+<div class="hidden md:flex items-center space-x-8 text-sm font-semibold">
+<a class="text-[#ba0036] border-b-2 border-[#ba0036] pb-1" href="#">Dashboard</a>
+<a class="text-[#1b1c1c]/60 hover:text-[#ba0036]" href="#">Board</a>
+<a class="text-[#1b1c1c]/60 hover:text-[#ba0036]" href="#">Settings</a>
+</div>
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<img alt="User" class="w-8 h-8 rounded-full border-2 border-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWV-XkZAaKsX5-zfZqUsRT1-AmhcJ8iCyOJq69hq1QIrAUDwn0CldQz2V6MY3XLu3W45Sev_t7sLCZwYGHHqSuB2uMYDnRmx6ZSyLpezGNFLMrJ1pJKhQvE-5WyauEc-uF7yJ7EulErdPGYCzQqzvPES_TkFXGYOhA2sdMbBghVfaCKFgfSHh1ED_9DPyA2F70tbcD6kp3-UFgIW5sVvA6L8591r7ypBMZgQJchE7Yl6ES4v0F9jc_TMWf0l_riAOQlVN6_c3EMA"/>
+</div>
+</nav>
+<!-- Background Canvas -->
+<main class="w-full pt-24 px-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-2 space-y-12">
+<header class="space-y-4">
+<h1 class="text-5xl font-extrabold tracking-tight text-on-surface leading-tight">Property Overview</h1>
+<p class="text-on-surface-variant max-w-xl leading-relaxed">Review and manage your high-end curation schedule with architectural precision.</p>
+</header>
+<div class="grid grid-cols-2 gap-6">
+<div class="bg-surface-container-low p-8 rounded-xl space-y-4">
+<div class="text-sm font-bold uppercase tracking-widest text-primary">Active Curations</div>
+<div class="text-4xl font-black">12</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl space-y-4">
+<div class="text-sm font-bold uppercase tracking-widest text-primary">Monthly Revenue</div>
+<div class="text-4xl font-black">84.2M <span class="text-lg font-medium opacity-50">VND</span></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Booking Detail Panel (Slide-out) -->
+<div class="fixed inset-y-0 right-0 w-full max-w-lg bg-surface shadow-[-20px_0px_50px_rgba(27,28,28,0.06)] z-[60] flex flex-col">
+<!-- Header -->
+<div class="px-8 py-6 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL'1">hotel_class</span>
+<span class="text-[10px] font-bold tracking-tighter uppercase">Airbnb Platform</span>
+</div>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg text-sm font-semibold hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">view_kanban</span>Add to Kanban
+</button>
+</div>
+<div class="flex-1 overflow-y-auto px-8 pb-12 space-y-10">
+<!-- Guest Identity -->
+<section class="space-y-2">
+<div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-tertiary-fixed text-on-tertiary-fixed uppercase tracking-wider">Confirmed</div>
+<h2 class="text-4xl font-extrabold tracking-tight text-on-surface">Alexandre J. Dubois</h2>
+<div class="flex items-center gap-2 text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Villa No. 4 - Ocean Front</span>
+</div>
+</section>
+<!-- Info Grid -->
+<section class="grid grid-cols-2 gap-px bg-surface-container-high rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="bg-surface-container-lowest p-6 space-y-1">
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Stay Dates</p>
+<div class="flex items-center gap-2 font-bold text-on-surface">
+<span>Mar 15</span>
+<span class="material-symbols-outlined text-sm text-primary">arrow_forward</span>
+<span>Mar 18</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 space-y-1">
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Total Revenue</p>
+<div class="text-lg font-black text-on-surface">2,400,000 <span class="text-xs font-medium opacity-60">VND</span></div>
+</div>
+</section>
+<!-- Guest Profile -->
+<section class="space-y-6">
+<div class="flex items-center gap-4">
+<img alt="Guest" class="w-16 h-16 rounded-2xl object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgcs7miNMFj0NU8pHmDz8FFFMgWf7Z7MVllpOLvVygXcouXXn3BeAzAbqkqvJIML9PjngQS6NUbLxRHUNjIyFl95aiXnAEk9Hftq6-c4hvy_di1CLsP_UFLzN4vu-UuFfahF93WCWOgcvWrsUPqLGfspKNEgjoYYR35atasgm6yaae_cjIUGv7SQegoq5ppqV55N-P0y59fnz5LfGfI3baUubzLsceWps9YVCoOkoTiLCYMMAEGn-k3X4wHDu-FMiiGeKGYNlkZw"/>
+<div>
+<h3 class="font-bold text-lg">Alexandre Dubois</h3>
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-secondary-container/20 text-on-secondary-container rounded-md text-[11px] font-bold">
+<span class="material-symbols-outlined text-[14px]">key</span>SELF CHECK-IN</div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div class="flex items-center gap-3 p-4 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-on-surface-variant">mail</span>
+<span class="text-sm font-medium">a.dubois@curator-design.fr</span>
+</div>
+<div class="flex items-center gap-3 p-4 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-on-surface-variant">call</span>
+<span class="text-sm font-medium">+33 6 12 34 56 78</span>
+</div>
+<div class="flex items-center gap-3 p-4 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-on-surface-variant">group</span>
+<span class="text-sm font-medium">2 Adults, 1 Child</span>
+</div>
+</div>
+</section>
+<!-- Special Requests -->
+<section class="p-5 bg-[#fff8e1] rounded-xl border border-amber-200/50 space-y-2">
+<div class="flex items-center gap-2 text-amber-900 font-bold text-xs uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px]">priority_high</span>Special Requests</div>
+<p class="text-sm text-amber-800 leading-relaxed font-medium">"We are celebrating our 10th wedding anniversary. If possible, we would love a bottle of champagne or some local flowers upon arrival. Thank you!"</p>
+</section>
+<!-- Internal Notes -->
+<section class="space-y-3">
+<label class="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant ml-1">Internal Curator Notes</label>
+<textarea class="w-full h-32 bg-surface-container-low border-none rounded-lg p-4 text-sm focus:ring-1 focus:ring-primary/40 placeholder:text-on-surface-variant/40" placeholder="Add private staff notes here..."></textarea>
+</section>
+</div>
+<!-- Footer Actions -->
+<footer class="p-8 bg-surface border-t border-outline-variant/10 grid grid-cols-2 gap-4">
+<button class="w-full py-4 border border-outline text-on-surface font-bold rounded-lg hover:bg-surface-container-low transition-all active:scale-95">Edit Booking</button>
+<button class="w-full py-4 bg-error text-on-error font-bold rounded-lg hover:brightness-90 transition-all active:scale-95">Delete</button>
+</footer>
+</div>
+</body></html>

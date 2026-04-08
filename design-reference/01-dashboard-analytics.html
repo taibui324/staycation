@@ -1,0 +1,360 @@
+<!-- Dashboard - Analytics (Airbnb Style / Modern Curator) -->
+<!-- Color System: Material You + Airbnb Brand (Manrope font, surface-container color ramp) -->
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modern Curator | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-secondary-container": "#710920",
+                "on-primary-container": "#fffbff",
+                "on-error": "#ffffff",
+                "surface-container-high": "#eae7e7",
+                "inverse-primary": "#ffb2b6",
+                "secondary": "#a73544",
+                "on-tertiary": "#ffffff",
+                "surface-container-low": "#f6f3f2",
+                "tertiary-fixed-dim": "#62dca3",
+                "background": "#fcf9f8",
+                "secondary-fixed-dim": "#ffb2b6",
+                "on-background": "#1b1c1c",
+                "on-primary-fixed-variant": "#920029",
+                "surface-container-lowest": "#ffffff",
+                "secondary-fixed": "#ffdada",
+                "on-tertiary-container": "#f6fff6",
+                "primary-container": "#e21e4a",
+                "on-tertiary-fixed-variant": "#005234",
+                "surface-variant": "#e5e2e1",
+                "surface-container": "#f0eded",
+                "surface-bright": "#fcf9f8",
+                "primary-fixed": "#ffdada",
+                "outline": "#906f70",
+                "on-primary": "#ffffff",
+                "tertiary": "#006a45",
+                "on-tertiary-fixed": "#002113",
+                "secondary-container": "#fd7682",
+                "inverse-surface": "#303030",
+                "outline-variant": "#e5bdbe",
+                "primary": "#ba0036",
+                "inverse-on-surface": "#f3f0ef",
+                "on-surface": "#1b1c1c",
+                "tertiary-fixed": "#80f9bd",
+                "error": "#ba1a1a",
+                "tertiary-container": "#008558",
+                "error-container": "#ffdad6",
+                "on-primary-fixed": "#40000d",
+                "on-secondary": "#ffffff",
+                "surface-tint": "#be0038",
+                "surface-container-highest": "#e5e2e1",
+                "on-secondary-fixed": "#40000d",
+                "on-secondary-fixed-variant": "#871d2f",
+                "surface": "#fcf9f8",
+                "on-surface-variant": "#5c3f41",
+                "on-error-container": "#93000a",
+                "primary-fixed-dim": "#ffb2b6",
+                "surface-dim": "#dcd9d9"
+            },
+            borderRadius: {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "xxl": "20px",
+                "full": "9999px"
+            },
+            fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Manrope"],
+                "label": ["Manrope"]
+            }
+        },
+    },
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.editorial-shadow {
+    box-shadow: 0px 4px 10px rgba(27,28,28,0.02),
+                0px 10px 30px rgba(27,28,28,0.04),
+                0px 20px 50px rgba(186,0,54,0.02);
+}
+body { font-family: 'Manrope', sans-serif; }
+</style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-white overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-[#fcf9f8]/70 dark:bg-[#1b1c1c]/70 backdrop-blur-xl transition-colors shadow-[0_4px_10px_rgba(27,28,28,0.02),0_10px_30px_rgba(27,28,28,0.04)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-full">
+<div class="text-2xl font-extrabold text-[#ba0036] dark:text-[#e21e4a] tracking-tight">Modern Curator</div>
+<nav class="hidden md:flex items-center space-x-8 font-manrope tracking-tight font-semibold">
+<a class="text-[#ba0036] dark:text-[#e21e4a] border-b-2 border-[#ba0036] pb-1 hover:-translate-y-1 transition-transform duration-200" href="#">Dashboard</a>
+<a class="text-[#1b1c1c]/60 dark:text-[#fcf9f8]/60 hover:-translate-y-1 transition-transform duration-200 hover:text-[#ba0036]" href="#">Board</a>
+<a class="text-[#1b1c1c]/60 dark:text-[#fcf9f8]/60 hover:-translate-y-1 transition-transform duration-200 hover:text-[#ba0036]" href="#">Settings</a>
+</nav>
+<div class="flex items-center space-x-6">
+<button class="material-symbols-outlined text-on-surface-variant scale-95 active:transition-all">notifications</button>
+<img alt="User profile" class="w-10 h-10 rounded-full object-cover editorial-shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCKSGhw0BWHRnVmVB5znc0sdS60d4LFTaAJiCeh21Gx2vCReEP5THTZwvN8kA1pCaIqtnM9GowG3i_Rik09mkQsp_kZzgWmjUamjHQSQ0wVjuQ_z2QFzqUiyumYuxrR_-J3WU8bs66k8MW8JaTkOJULUMTjxajzdIWBRVJli4IO1dA8261cC5zSXwKjPh4FO8F9Jm-4zRNhive6k4PcM-75KeH2v3kKfg9I-i8b0T2dXR3x__Mi7WAH3zK4X7ZgB1RCLDk0FmrVQ" />
+</div>
+</div>
+</header>
+<div class="flex min-h-screen pt-20">
+<!-- Side Navigation (Web) -->
+<aside class="h-[calc(100vh-80px)] w-64 hidden lg:flex flex-col bg-[#fcf9f8] dark:bg-[#1b1c1c] fixed left-0 top-20 p-6 space-y-4">
+<div class="mb-8">
+<div class="flex items-center space-x-3 mb-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" style="font-variation-settings:'FILL'1">dashboard</span>
+</div>
+<span class="font-black text-[#ba0036] text-lg tracking-tight">The Curator</span>
+</div>
+<p class="text-xs text-on-surface/50 font-medium px-1">Premium Edition</p>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center space-x-3 bg-[#ba0036] text-white rounded-lg p-3 font-manrope text-sm font-medium translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-sm">dashboard</span><span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 text-[#1b1c1c] dark:text-[#fcf9f8] opacity-70 p-3 font-manrope text-sm font-medium hover:bg-[#ba0036]/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">pinboard</span><span>Board</span>
+</a>
+<a class="flex items-center space-x-3 text-[#1b1c1c] dark:text-[#fcf9f8] opacity-70 p-3 font-manrope text-sm font-medium hover:bg-[#ba0036]/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">settings</span><span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white py-3 rounded-lg font-bold text-sm tracking-wide editorial-shadow hover:-translate-y-1 transition-transform">New Exhibit</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 p-8 lg:px-12 xl:px-20 max-w-[1600px]">
+<!-- Hero Row -->
+<section class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-on-surface mb-2">Your listings at a glance</h1>
+<p class="text-on-surface-variant/80 font-medium">Performance metrics across all curated platforms</p>
+</div>
+<div class="flex bg-surface-container-low p-1.5 rounded-xl border border-outline-variant/15">
+<button class="px-5 py-2 text-sm font-bold bg-surface-container-lowest text-primary rounded-lg editorial-shadow">30 Days</button>
+<button class="px-5 py-2 text-sm font-semibold text-on-surface/60 hover:text-on-surface transition-colors">90 Days</button>
+<button class="px-5 py-2 text-sm font-semibold text-on-surface/60 hover:text-on-surface transition-colors">1 Year</button>
+</div>
+</section>
+<!-- Metric Cards Row -->
+<section class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-12">
+<!-- Instagram -->
+<div class="bg-surface-container-lowest p-6 rounded-xxl editorial-shadow flex flex-col space-y-4 hover:-translate-y-1 transition-transform border border-outline-variant/5">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</div>
+<span class="text-xs font-bold px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full">+12.4%</span>
+</div>
+<div>
+<p class="text-[32px] font-extrabold tracking-tighter text-on-surface leading-none mb-1">84.2k</p>
+<p class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest opacity-60">Instagram Reach</p>
+</div>
+<div class="h-8 w-full">
+<svg class="w-full h-full text-tertiary-container" preserveaspectratio="none" viewBox="0 0 100 30">
+<path d="M0 25 Q 10 10, 20 20 T 40 5 T 60 22 T 80 15 T 100 10" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- Facebook -->
+<div class="bg-surface-container-lowest p-6 rounded-xxl editorial-shadow flex flex-col space-y-4 hover:-translate-y-1 transition-transform border border-outline-variant/5">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</div>
+<span class="text-xs font-bold px-2 py-1 bg-error-container text-on-error-container rounded-full">-2.1%</span>
+</div>
+<div>
+<p class="text-[32px] font-extrabold tracking-tighter text-on-surface leading-none mb-1">12.5k</p>
+<p class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest opacity-60">Facebook Likes</p>
+</div>
+<div class="h-8 w-full">
+<svg class="w-full h-full text-error" preserveaspectratio="none" viewBox="0 0 100 30">
+<path d="M0 5 Q 15 10, 30 25 T 50 15 T 70 20 T 100 28" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- TikTok -->
+<div class="bg-surface-container-lowest p-6 rounded-xxl editorial-shadow flex flex-col space-y-4 hover:-translate-y-1 transition-transform border border-outline-variant/5">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-xl bg-black flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+</div>
+<span class="text-xs font-bold px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full">+48.9%</span>
+</div>
+<div>
+<p class="text-[32px] font-extrabold tracking-tighter text-on-surface leading-none mb-1">204k</p>
+<p class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest opacity-60">TikTok Views</p>
+</div>
+<div class="h-8 w-full">
+<svg class="w-full h-full text-tertiary-container" preserveaspectratio="none" viewBox="0 0 100 30">
+<path d="M0 28 L 20 15 L 40 25 L 60 5 L 80 12 L 100 2" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- Booking.com -->
+<div class="bg-surface-container-lowest p-6 rounded-xxl editorial-shadow flex flex-col space-y-4 hover:-translate-y-1 transition-transform border border-outline-variant/5">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-xl bg-blue-900 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+<span class="text-xs font-bold px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full">+8.1%</span>
+</div>
+<div>
+<p class="text-[32px] font-extrabold tracking-tighter text-on-surface leading-none mb-1">$4.2k</p>
+<p class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest opacity-60">Booking Rev</p>
+</div>
+<div class="h-8 w-full">
+<svg class="w-full h-full text-tertiary-container" preserveaspectratio="none" viewBox="0 0 100 30">
+<path d="M0 25 Q 25 25, 50 15 T 100 5" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- Airbnb -->
+<div class="bg-surface-container-lowest p-6 rounded-xxl editorial-shadow flex flex-col space-y-4 hover:-translate-y-1 transition-transform border border-outline-variant/5">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">home</span>
+</div>
+<span class="text-xs font-bold px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full">+15.5%</span>
+</div>
+<div>
+<p class="text-[32px] font-extrabold tracking-tighter text-on-surface leading-none mb-1">$9.8k</p>
+<p class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest opacity-60">Airbnb Rev</p>
+</div>
+<div class="h-8 w-full">
+<svg class="w-full h-full text-tertiary-container" preserveaspectratio="none" viewBox="0 0 100 30">
+<path d="M0 20 C 20 20, 40 5, 50 5 S 80 25, 100 15" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- Chart Row -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+<!-- 30-Day Trend Chart -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-xxl editorial-shadow border border-outline-variant/5">
+<div class="flex justify-between items-center mb-10">
+<h3 class="text-xl font-bold tracking-tight text-on-surface">Revenue Growth Trend</h3>
+<div class="flex items-center space-x-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-xs font-bold text-on-surface-variant">Last 30 Days</span>
+</div>
+</div>
+<div class="w-full h-[300px] relative">
+<svg class="w-full h-full" preserveaspectratio="none" viewBox="0 0 800 300">
+<defs>
+<lineargradient id="gradient-area" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ba0036" stop-opacity="0.15"></stop>
+<stop offset="100%" stop-color="#ba0036" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0 250 C 100 240, 200 280, 300 200 S 500 50, 600 120 S 700 80, 800 40 L 800 300 L 0 300 Z" fill="url(#gradient-area)"></path>
+<path d="M0 250 C 100 240, 200 280, 300 200 S 500 50, 600 120 S 700 80, 800 40" fill="none" stroke="#ba0036" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-5">
+<div class="border-b border-on-surface w-full"></div>
+<div class="border-b border-on-surface w-full"></div>
+<div class="border-b border-on-surface w-full"></div>
+<div class="border-b border-on-surface w-full"></div>
+</div>
+</div>
+</div>
+<!-- Channel Mix Donut -->
+<div class="bg-surface-container-lowest p-8 rounded-xxl editorial-shadow border border-outline-variant/5 flex flex-col items-center">
+<h3 class="text-xl font-bold tracking-tight text-on-surface mb-10 w-full text-left">Channel Mix</h3>
+<div class="relative w-48 h-48 mb-10">
+<svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#f0eded" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#ba0036" stroke-dasharray="65 35" stroke-dashoffset="0" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#1b1c1c" stroke-dasharray="25 75" stroke-dashoffset="-65" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-black text-on-surface">92%</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Yield</span>
+</div>
+</div>
+<div class="w-full space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+<span class="text-sm font-semibold text-on-surface/80">Direct Booking</span>
+</div>
+<span class="text-sm font-bold">65%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-2.5 h-2.5 rounded-full bg-on-surface"></div>
+<span class="text-sm font-semibold text-on-surface/80">OTAs</span>
+</div>
+<span class="text-sm font-bold">25%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-2.5 h-2.5 rounded-full bg-surface-container-high"></div>
+<span class="text-sm font-semibold text-on-surface/80">Social</span>
+</div>
+<span class="text-sm font-bold">10%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Bookings Table -->
+<section class="bg-surface-container-lowest rounded-xxl editorial-shadow border border-outline-variant/5 overflow-hidden mb-12">
+<div class="px-8 py-6 border-b border-surface-container">
+<h3 class="text-xl font-bold tracking-tight text-on-surface">Recent Curated Stays</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-xs font-bold text-on-surface-variant/50 uppercase tracking-widest">
+<th class="px-8 py-4">Guest</th><th class="px-8 py-4">Platform</th><th class="px-8 py-4">Dates</th><th class="px-8 py-4">Status</th><th class="px-8 py-4 text-right">Revenue</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-5"><div class="flex items-center space-x-3"><div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">AM</div><span class="font-bold text-on-surface">Alexander Mercer</span></div></td>
+<td class="px-8 py-5"><span class="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-[#ff5a5f] text-white">Airbnb</span></td>
+<td class="px-8 py-5 text-sm font-medium text-on-surface-variant">Oct 12 - Oct 15, 2023</td>
+<td class="px-8 py-5"><div class="flex items-center text-tertiary"><span class="material-symbols-outlined text-sm mr-1" style="font-variation-settings:'FILL'1">check_circle</span><span class="text-sm font-bold">Confirmed</span></div></td>
+<td class="px-8 py-5 text-right font-black text-on-surface">$1,420.00</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-5"><div class="flex items-center space-x-3"><div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">SC</div><span class="font-bold text-on-surface">Sarah Chen</span></div></td>
+<td class="px-8 py-5"><span class="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-[#003580] text-white">Booking.com</span></td>
+<td class="px-8 py-5 text-sm font-medium text-on-surface-variant">Oct 14 - Oct 18, 2023</td>
+<td class="px-8 py-5"><div class="flex items-center text-tertiary"><span class="material-symbols-outlined text-sm mr-1" style="font-variation-settings:'FILL'1">check_circle</span><span class="text-sm font-bold">Confirmed</span></div></td>
+<td class="px-8 py-5 text-right font-black text-on-surface">$2,105.50</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-5"><div class="flex items-center space-x-3"><div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">JK</div><span class="font-bold text-on-surface">Julian Knight</span></div></td>
+<td class="px-8 py-5"><span class="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-primary text-white">Direct</span></td>
+<td class="px-8 py-5 text-sm font-medium text-on-surface-variant">Oct 20 - Oct 25, 2023</td>
+<td class="px-8 py-5"><div class="flex items-center text-secondary"><span class="material-symbols-outlined text-sm mr-1">schedule</span><span class="text-sm font-bold">Pending</span></div></td>
+<td class="px-8 py-5 text-right font-black text-on-surface">$4,800.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Bottom Nav (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-[#fcf9f8]/90 backdrop-blur-xl border-t border-outline-variant/10 flex justify-around items-center py-4 z-50">
+<button class="flex flex-col items-center space-y-1 text-primary"><span class="material-symbols-outlined" style="font-variation-settings:'FILL'1">dashboard</span><span class="text-[10px] font-bold uppercase tracking-widest">Dash</span></button>
+<button class="flex flex-col items-center space-y-1 text-on-surface/40"><span class="material-symbols-outlined">pinboard</span><span class="text-[10px] font-bold uppercase tracking-widest">Board</span></button>
+<button class="flex flex-col items-center space-y-1 text-on-surface/40"><span class="material-symbols-outlined">settings</span><span class="text-[10px] font-bold uppercase tracking-widest">Config</span></button>
+</nav>
+<!-- Floating Action Button -->
+<button class="fixed bottom-10 right-10 w-14 h-14 bg-gradient-to-br from-primary to-primary-container text-white rounded-full flex items-center justify-center editorial-shadow hover:scale-110 active:scale-95 transition-all z-40 hidden md:flex">
+<span class="material-symbols-outlined">add</span>
+</button>
+</body></html>
