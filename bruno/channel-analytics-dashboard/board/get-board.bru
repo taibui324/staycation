@@ -1,0 +1,14 @@
+meta:
+  name: Get Board
+  type: http
+  method: GET
+  path: /rest/v1/boards?user_id=eq.{{userId}}&select=*,board_columns(*,tasks(*))
+
+headers:
+  Authorization: Bearer {{auth_token}}
+  apikey: {{supabaseAnonKey}}
+
+tests:
+  - description: Returns board with columns and tasks
+    assert:
+      - status == 200

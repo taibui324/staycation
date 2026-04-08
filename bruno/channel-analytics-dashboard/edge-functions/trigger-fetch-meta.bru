@@ -1,0 +1,15 @@
+meta:
+  name: Trigger fetch-meta-metrics
+  type: http
+  method: POST
+  path: /functions/v1/fetch-meta-metrics
+
+headers:
+  Authorization: Bearer {{serviceRoleKey}}
+  Content-Type: application/json
+
+tests:
+  - description: Edge function executes
+    assert:
+      - status == 200
+      - body.processed != null

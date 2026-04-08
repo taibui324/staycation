@@ -1,0 +1,29 @@
+meta:
+  name: Create Manual Booking
+  type: http
+  method: POST
+  path: /rest/v1/bookings
+
+headers:
+  Authorization: Bearer {{auth_token}}
+  apikey: {{supabaseAnonKey}}
+  Prefer: return=representation
+
+body:
+  type: json
+  content:
+    source: manual
+    guest_name: "{{guestName}}"
+    guest_email: "{{guestEmail}}"
+    guest_count: "{{guestCount}}"
+    check_in: "{{checkIn}}"
+    check_out: "{{checkOut}}"
+    revenue: "{{revenue}}"
+    status: upcoming
+
+tests:
+  - description: Booking created with source=manual
+    assert:
+      - status == 201
+      - body.source == "manual"
+      - body.guest_name == "{{guestName}}"

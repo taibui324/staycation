@@ -1,0 +1,15 @@
+meta:
+  name: List Channels
+  type: http
+  method: GET
+  path: /rest/v1/channels?is_active=eq.true&select=*
+
+headers:
+  Authorization: Bearer {{auth_token}}
+  apikey: {{supabaseAnonKey}}
+  Prefer: representation=minimal
+
+tests:
+  - description: Returns user's active channels
+    assert:
+      - status == 200

@@ -1,0 +1,15 @@
+meta:
+  name: Get Metrics (30d)
+  type: http
+  method: GET
+  path: /rest/v1/metrics?date=gte.{{startDate}}&select=*
+
+headers:
+  Authorization: Bearer {{auth_token}}
+  apikey: {{supabaseAnonKey}}
+  Prefer: count=exact
+
+tests:
+  - description: Returns metrics for date range
+    assert:
+      - status == 200

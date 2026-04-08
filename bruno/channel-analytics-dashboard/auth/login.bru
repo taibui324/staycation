@@ -1,0 +1,29 @@
+meta:
+  name: Login
+  type: http
+  method: POST
+  path: /auth/v1/token?grant_type=password
+
+body:
+  type: json
+  content:
+    email: "{{email}}"
+    password: "{{password}}"
+
+script:
+  pre-request: |
+    // Store token for authenticated requests
+    const body = JSON.parse(response.body)
+    if (body.access_token) {
+      bru.setVar("auth_token", body.access_token)
+    }
+    if (body.user?.id) {
+      bru.setVar("user_id", body.user.id)
+    }
+
+tests:
+  - description: Login returns access token
+    assert:
+      - status == 200
+      - body.access_token != null
+      - body.user.id != null

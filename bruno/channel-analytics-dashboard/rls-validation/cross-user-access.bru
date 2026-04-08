@@ -1,0 +1,15 @@
+meta:
+  name: RLS — Cross-user access blocked
+  type: http
+  method: GET
+  path: /rest/v1/bookings?user_id=eq.{{otherUserId}}&select=*
+
+headers:
+  Authorization: Bearer {{auth_token}}
+  apikey: {{supabaseAnonKey}}
+
+tests:
+  - description: RLS blocks other users' data
+    assert:
+      - status == 200
+      - body.length == 0

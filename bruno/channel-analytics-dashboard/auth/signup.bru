@@ -1,0 +1,21 @@
+meta:
+  name: Sign Up
+  type: http
+  method: POST
+  path: /auth/v1/signup
+
+body:
+  type: json
+  content:
+    email: "{{email}}"
+    password: "{{password}}"
+    options:
+      data:
+        full_name: "{{fullName}}"
+
+tests:
+  - description: Sign up returns a user
+    assert:
+      - status == 201
+      - body.user.id != null
+      - body.user.email == "{{email}}"

@@ -1,0 +1,20 @@
+meta:
+  name: Move Task
+  type: PATCH
+  path: /rest/v1/tasks?id=eq.{{taskId}}
+
+headers:
+  Authorization: Bearer {{auth_token}}
+  apikey: {{supabaseAnonKey}}
+  Prefer: return=minimal
+
+body:
+  type: json
+  content:
+    column_id: "{{targetColumnId}}"
+    position: "{{position}}"
+
+tests:
+  - description: Task moved to new column
+    assert:
+      - status == 204

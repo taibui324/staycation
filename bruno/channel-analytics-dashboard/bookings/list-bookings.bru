@@ -1,0 +1,14 @@
+meta:
+  name: List Bookings
+  type: http
+  method: GET
+  path: /rest/v1/bookings?check_in=gte.{{startDate}}&select=*
+
+headers:
+  Authorization: Bearer {{auth_token}}
+  apikey: {{supabaseAnonKey}}
+
+tests:
+  - description: Returns bookings in range
+    assert:
+      - status == 200

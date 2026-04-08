@@ -1,0 +1,24 @@
+meta:
+  name: Create Task
+  type: http
+  method: POST
+  path: /rest/v1/tasks
+
+headers:
+  Authorization: Bearer {{auth_token}}
+  apikey: {{supabaseAnonKey}}
+  Prefer: return=representation
+
+body:
+  type: json
+  content:
+    column_id: "{{columnId}}"
+    title: "{{title}}"
+    position: 0
+
+tests:
+  - description: Task created successfully
+    assert:
+      - status == 201
+      - body.title == "{{title}}"
+      - body.column_id == "{{columnId}}"
